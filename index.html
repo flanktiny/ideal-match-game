@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>你的理想对象 💕</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffe0ec 0%, #ffd6e7 30%, #f9c8da 60%, #f5b8cc 100%);
+      font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(220, 100, 140, 0.2);
+      width: 100%;
+      max-width: 680px;
+      padding: 36px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Header ── */
+    .header { text-align: center; margin-bottom: 28px; }
+    .header h1 { font-size: 1.9rem; color: #c2185b; margin-bottom: 6px; }
+    .header p  { color: #e91e8c; font-size: 0.95rem; opacity: 0.8; }
+
+    /* ── Progress ── */
+    .progress-wrap { margin-bottom: 28px; }
+    .progress-labels {
+      display: flex; justify-content: space-between;
+      font-size: 0.8rem; color: #e91e8c; margin-bottom: 6px;
+    }
+    .progress-bar {
+      height: 8px; background: #fce4ec; border-radius: 99px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f48fb1, #e91e8c);
+      border-radius: 99px;
+      transition: width 0.5s ease;
+    }
+
+    /* ── Section title ── */
+    .section-title {
+      font-size: 1.2rem; font-weight: 700; color: #ad1457;
+      margin-bottom: 18px; display: flex; align-items: center; gap: 8px;
+    }
+
+    /* ── Chips (multi-select & single-select) ── */
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .chip {
+      padding: 8px 16px; border-radius: 99px; border: 2px solid #f48fb1;
+      background: #fff; color: #c2185b; cursor: pointer; font-size: 0.88rem;
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .chip:hover { background: #fce4ec; transform: scale(1.04); }
+    .chip.selected {
+      background: linear-gradient(135deg, #f48fb1, #e91e8c);
+      color: #fff; border-color: #e91e8c;
+      box-shadow: 0 4px 12px rgba(233,30,140,0.3);
+      transform: scale(1.06);
+    }
+
+    /* ── Radio group ── */
+    .radio-group { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .radio-btn {
+      padding: 8px 20px; border-radius: 99px; border: 2px solid #f48fb1;
+      background: #fff; color: #c2185b; cursor: pointer; font-size: 0.88rem;
+      transition: all 0.2s; user-select: none;
+    }
+    .radio-btn:hover { background: #fce4ec; transform: scale(1.04); }
+    .radio-btn.selected {
+      background: linear-gradient(135deg, #f48fb1, #e91e8c);
+      color: #fff; border-color: #e91e8c;
+      box-shadow: 0 4px 12px rgba(233,30,140,0.3);
+    }
+
+    /* ── Question block ── */
+    .question-block { margin-bottom: 24px; }
+    .question-label { font-size: 0.95rem; color: #880e4f; margin-bottom: 10px; font-weight: 600; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-block; padding: 12px 32px; border-radius: 99px;
+      background: linear-gradient(135deg, #f48fb1, #e91e8c);
+      color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer;
+      border: none; box-shadow: 0 6px 20px rgba(233,30,140,0.35);
+      transition: all 0.2s; margin-top: 10px;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(233,30,140,0.4); }
+    .btn:active { transform: translateY(0); }
+    .btn-outline {
+      background: #fff; color: #e91e8c; border: 2px solid #e91e8c;
+      box-shadow: none;
+    }
+    .btn-outline:hover { background: #fce4ec; }
+    .btn-row { display: flex; gap: 12px; justify-content: flex-end; margin-top: 8px; }
+
+    /* ── Result card ── */
+    .result-card {
+      background: linear-gradient(135deg, #fff0f5, #ffe4ef);
+      border: 2px solid #f48fb1; border-radius: 20px; padding: 28px;
+      margin-bottom: 24px; text-align: center;
+      animation: popIn 0.5s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+    .avatar-circle {
+      width: 90px; height: 90px; border-radius: 50%;
+      background: linear-gradient(135deg, #f48fb1, #e91e8c);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.8rem; margin: 0 auto 14px;
+      box-shadow: 0 8px 24px rgba(233,30,140,0.3);
+    }
+    .result-name { font-size: 1.6rem; font-weight: 800; color: #c2185b; }
+    .match-score {
+      font-size: 2.8rem; font-weight: 900;
+      background: linear-gradient(135deg, #e91e8c, #ad1457);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin: 8px 0 4px;
+    }
+    .match-label { color: #e91e8c; font-size: 0.9rem; margin-bottom: 18px; }
+    .type-badge {
+      display: inline-block; padding: 6px 20px; border-radius: 99px;
+      background: linear-gradient(135deg, #f48fb1, #e91e8c);
+      color: #fff; font-size: 0.9rem; font-weight: 700; margin-bottom: 20px;
+    }
+
+    /* ── Detail rows ── */
+    .detail-grid { text-align: left; }
+    .detail-row {
+      display: flex; gap: 10px; padding: 10px 0;
+      border-bottom: 1px solid #fce4ec; align-items: flex-start;
+    }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .detail-key { font-size: 0.8rem; color: #ad1457; font-weight: 600; min-width: 56px; padding-top: 2px; }
+    .detail-val { font-size: 0.9rem; color: #4a1535; line-height: 1.5; }
+
+    /* ── Tip ── */
+    .tip {
+      background: #fff0f5; border-radius: 12px; padding: 14px 18px;
+      font-size: 0.88rem; color: #880e4f; margin-bottom: 20px; line-height: 1.6;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ══════════════ STEP 1 ══════════════ -->
+  <div id="step1">
+    <div class="header">
+      <h1>💕 你的理想对象</h1>
+      <p>回答几个小问题，揭开你命中注定的TA</p>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-labels">
+        <span>✨ 第一步：认识你自己</span><span>1 / 3</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:33%"></div></div>
+    </div>
+
+    <!-- 性别 -->
+    <div class="question-block">
+      <div class="section-title">👤 你的性别</div>
+      <div class="radio-group" id="gender-group">
+        <div class="radio-btn" data-group="gender" data-val="male">男生 👦</div>
+        <div class="radio-btn" data-group="gender" data-val="female">女生 👧</div>
+        <div class="radio-btn" data-group="gender" data-val="other">不想说 🌈</div>
+      </div>
+    </div>
+
+    <!-- 年龄 -->
+    <div class="question-block">
+      <div class="section-title">🎂 你的年龄段</div>
+      <div class="radio-group" id="age-group">
+        <div class="radio-btn" data-group="age" data-val="teen">18岁以下</div>
+        <div class="radio-btn" data-group="age" data-val="20s">18–25岁</div>
+        <div class="radio-btn" data-group="age" data-val="late20s">26–30岁</div>
+        <div class="radio-btn" data-group="age" data-val="30s">31–35岁</div>
+        <div class="radio-btn" data-group="age" data-val="35plus">35岁以上</div>
+      </div>
+    </div>
+
+    <!-- 性格 -->
+    <div class="question-block">
+      <div class="section-title">🌟 你的性格（可多选）</div>
+      <div class="chips" id="personality-chips">
+        <div class="chip" data-key="outgoing">外向开朗 🌞</div>
+        <div class="chip" data-key="introverted">内敛安静 🌙</div>
+        <div class="chip" data-key="rational">理性分析 🧠</div>
+        <div class="chip" data-key="emotional">感性浪漫 🌹</div>
+        <div class="chip" data-key="adventurous">爱冒险 🏄</div>
+        <div class="chip" data-key="steady">稳重可靠 ⚓</div>
+        <div class="chip" data-key="humorous">幽默风趣 😄</div>
+        <div class="chip" data-key="independent">独立自主 💪</div>
+        <div class="chip" data-key="caring">温柔体贴 🍀</div>
+        <div class="chip" data-key="creative">创意无限 🎨</div>
+      </div>
+    </div>
+
+    <!-- 兴趣 -->
+    <div class="question-block">
+      <div class="section-title">🎯 你的兴趣爱好（可多选）</div>
+      <div class="chips" id="hobby-chips">
+        <div class="chip" data-key="reading">读书 📚</div>
+        <div class="chip" data-key="gaming">游戏 🎮</div>
+        <div class="chip" data-key="fitness">运动健身 🏋️</div>
+        <div class="chip" data-key="travel">旅行 ✈️</div>
+        <div class="chip" data-key="cooking">烹饪美食 🍳</div>
+        <div class="chip" data-key="music">音乐 🎵</div>
+        <div class="chip" data-key="art">艺术绘画 🖌️</div>
+        <div class="chip" data-key="film">电影追剧 🎬</div>
+        <div class="chip" data-key="tech">科技数码 💻</div>
+        <div class="chip" data-key="pet">撸猫撸狗 🐱</div>
+        <div class="chip" data-key="outdoor">户外露营 ⛺</div>
+        <div class="chip" data-key="shopping">逛街购物 🛍️</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" onclick="goStep2()">下一步 →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════ STEP 2 ══════════════ -->
+  <div id="step2" class="hidden">
+    <div class="header">
+      <h1>💕 你的理想对象</h1>
+      <p>深入了解你的价值观与恋爱观</p>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-labels">
+        <span>💭 第二步：你的恋爱观</span><span>2 / 3</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:66%"></div></div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="question-block">
+      <div class="question-label">💑 你觉得理想的恋爱节奏是？</div>
+      <div class="radio-group" id="q1-group">
+        <div class="radio-btn" data-group="q1" data-val="fast">一见钟情，速战速决</div>
+        <div class="radio-btn" data-group="q1" data-val="slow">慢慢相处，水到渠成</div>
+        <div class="radio-btn" data-group="q1" data-val="friend">先做朋友，再谈感情</div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-block">
+      <div class="question-label">📅 关于未来，你更在意？</div>
+      <div class="radio-group" id="q2-group">
+        <div class="radio-btn" data-group="q2" data-val="stability">稳定的生活与家庭</div>
+        <div class="radio-btn" data-group="q2" data-val="career">事业成就与发展</div>
+        <div class="radio-btn" data-group="q2" data-val="freedom">自由与探索世界</div>
+        <div class="radio-btn" data-group="q2" data-val="balance">工作生活两不误</div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-block">
+      <div class="question-label">🎁 在感情里，你更倾向于？</div>
+      <div class="radio-group" id="q3-group">
+        <div class="radio-btn" data-group="q3" data-val="give">主动付出，多给予</div>
+        <div class="radio-btn" data-group="q3" data-val="receive">享受被爱，被照顾</div>
+        <div class="radio-btn" data-group="q3" data-val="equal">势均力敌，相互付出</div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-block">
+      <div class="question-label">🗣️ 遇到矛盾，你会？</div>
+      <div class="radio-group" id="q4-group">
+        <div class="radio-btn" data-group="q4" data-val="talk">立刻沟通，解决问题</div>
+        <div class="radio-btn" data-group="q4" data-val="calm">先冷静，再谈</div>
+        <div class="radio-btn" data-group="q4" data-val="avoid">默默消化，尽量不吵</div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-block">
+      <div class="question-label">🌸 你觉得伴侣最重要的品质是？</div>
+      <div class="radio-group" id="q5-group">
+        <div class="radio-btn" data-group="q5" data-val="loyal">忠诚可靠</div>
+        <div class="radio-btn" data-group="q5" data-val="funny">幽默有趣</div>
+        <div class="radio-btn" data-group="q5" data-val="smart">才华聪慧</div>
+        <div class="radio-btn" data-group="q5" data-val="warm">温柔体贴</div>
+        <div class="radio-btn" data-group="q5" data-val="ambitious">上进有目标</div>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-block">
+      <div class="question-label">🏠 对共同生活，你的期待是？</div>
+      <div class="radio-group" id="q6-group">
+        <div class="radio-btn" data-group="q6" data-val="cozy">温馨小家，岁月静好</div>
+        <div class="radio-btn" data-group="q6" data-val="exciting">充满惊喜，一起冒险</div>
+        <div class="radio-btn" data-group="q6" data-val="space">保持各自空间，也有共同时光</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="goStep1()">← 上一步</button>
+      <button class="btn" onclick="goStep3()">生成结果 💫</button>
+    </div>
+  </div>
+
+  <!-- ══════════════ STEP 3 (Result) ══════════════ -->
+  <div id="step3" class="hidden">
+    <div class="header">
+      <h1>💕 你的理想对象</h1>
+      <p>TA 已经在宇宙某处等着你了 🌌</p>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-labels">
+        <span>🎉 第三步：你的命中注定</span><span>3 / 3</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+    </div>
+
+    <div class="result-card" id="result-card">
+      <!-- 动态填充 -->
+    </div>
+
+    <div class="tip" id="result-tip"></div>
+
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn" onclick="restart()">🔄 重新测试</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ══════════════════════════════
+//   State
+// ══════════════════════════════
+const state = {
+  gender: null,
+  age: null,
+  personalities: [],
+  hobbies: [],
+  q1: null, q2: null, q3: null, q4: null, q5: null, q6: null
+};
+
+// ══════════════════════════════
+//   Chip & Radio logic
+// ══════════════════════════════
+document.querySelectorAll('.radio-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const group = btn.dataset.group;
+    document.querySelectorAll(`[data-group="${group}"]`).forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    state[group] = btn.dataset.val;
+  });
+});
+
+document.querySelectorAll('#personality-chips .chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    chip.classList.toggle('selected');
+    const key = chip.dataset.key;
+    const idx = state.personalities.indexOf(key);
+    if (idx === -1) state.personalities.push(key);
+    else state.personalities.splice(idx, 1);
+  });
+});
+
+document.querySelectorAll('#hobby-chips .chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    chip.classList.toggle('selected');
+    const key = chip.dataset.key;
+    const idx = state.hobbies.indexOf(key);
+    if (idx === -1) state.hobbies.push(key);
+    else state.hobbies.splice(idx, 1);
+  });
+});
+
+// ══════════════════════════════
+//   Navigation
+// ══════════════════════════════
+function goStep1() {
+  switchStep('step1');
+}
+
+function goStep2() {
+  if (!state.gender) { alert('请选择你的性别 🥺'); return; }
+  if (!state.age)    { alert('请选择你的年龄段 🥺'); return; }
+  if (state.personalities.length === 0) { alert('至少选一个性格标签哦 🥺'); return; }
+  if (state.hobbies.length === 0) { alert('至少选一个兴趣爱好哦 🥺'); return; }
+  switchStep('step2');
+}
+
+function goStep3() {
+  const qs = ['q1','q2','q3','q4','q5','q6'];
+  for (const q of qs) {
+    if (!state[q]) { alert('每个问题都要回答哦 🥺'); return; }
+  }
+  buildResult();
+  switchStep('step3');
+}
+
+function switchStep(id) {
+  document.querySelectorAll('#step1,#step2,#step3').forEach(el => el.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ══════════════════════════════
+//   Result Types (10 types)
+// ══════════════════════════════
+const resultTypes = [
+  {
+    id: 'sunny',
+    label: '🌞 阳光暖男/暖女型',
+    emoji: '😊',
+    desc: '乐观、积极，总能给你正能量的那种人',
+    age: (a) => a === '20s' ? '20–27岁' : a === 'late20s' ? '24–32岁' : '25–35岁',
+    personality: '开朗外向、乐观积极、温暖有爱心，喜欢笑，从不抱怨',
+    appearance: '五官清爽干净，笑容是最大亮点，阳光感十足',
+    lifestyle: '生活规律，热爱运动，周末常约户外活动',
+    interests: '旅行、运动、烹饪、社交',
+    love: '主动表达爱意，仪式感满满，会记住每一个纪念日',
+    tip: '你们在一起会笑声不断，是那种能把生活过成电影的组合 🎬'
+  },
+  {
+    id: 'literary',
+    label: '📚 文艺知性型',
+    emoji: '🧐',
+    desc: '有深度、有品味，能和你谈天说地聊人生',
+    age: (a) => a === '20s' ? '21–28岁' : '25–35岁',
+    personality: '内敛安静、博学多才、有独特审美，说话温柔有条理',
+    appearance: '气质胜过颜值，眼神有故事，举手投足都有腔调',
+    lifestyle: '喜欢咖啡馆、书店、艺术展，生活慢而有品质',
+    interests: '读书、电影、音乐、写作或摄影',
+    love: '用行动代替甜言蜜语，会给你写信、推荐书单，陪你看深夜的星空',
+    tip: '你们的对话永远不会无聊，会一起成长、互相启发 ✨'
+  },
+  {
+    id: 'career',
+    label: '💼 事业型精英',
+    emoji: '🔥',
+    desc: '上进、自律、有目标，和你一起奔跑的那种人',
+    age: (a) => a === 'teen' ? '20–26岁' : a === '20s' ? '22–30岁' : '28–38岁',
+    personality: '自律上进、目标明确、执行力强，同时懂得照顾感情',
+    appearance: '精神干练，穿着得体，有一种成熟的吸引力',
+    lifestyle: '忙碌但高效，会合理安排工作与恋爱的平衡',
+    interests: '商业、科技、健身、社交',
+    love: '爱你的方式是陪你成长，给你最大的支持与资源',
+    tip: '两个有目标的人在一起，会走得很远、很稳 🚀'
+  },
+  {
+    id: 'homey',
+    label: '🏡 居家贴心型',
+    emoji: '🍀',
+    desc: '会做饭、懂照顾，让你感到无比安全的那种人',
+    age: (a) => a === '20s' ? '20–28岁' : '25–35岁',
+    personality: '温柔体贴、顾家、细心，情绪稳定，是你最大的后盾',
+    appearance: '看起来亲切可爱，有种邻家感，越看越顺眼',
+    lifestyle: '享受居家时光，喜欢做饭、养植物、逛超市',
+    interests: '烹饪、宠物、园艺、追剧',
+    love: '把你的事当自己的事，冷了给你加衣，忙了帮你分担',
+    tip: '这是那种让你每天都想回家的人 🏠❤️'
+  },
+  {
+    id: 'adventurous',
+    label: '🌍 探险冒险型',
+    emoji: '🧭',
+    desc: '充满激情，带你看世界、打破舒适圈的那种人',
+    age: (a) => a === 'teen' ? '18–24岁' : a === '20s' ? '20–28岁' : '24–34岁',
+    personality: '勇敢无畏、充满激情、自由随性，每天都充满惊喜',
+    appearance: '健康活力，通常有晒太阳的肤色，眼睛里有远方',
+    lifestyle: '说走就走，热爱户外，旅行是标配',
+    interests: '旅行、户外运动、摄影、美食探店',
+    love: '爱情是一场冒险，带你去没去过的地方，经历没经历的事',
+    tip: '你们的相册一定精彩到让人羡慕 📸🌟'
+  },
+  {
+    id: 'humorous',
+    label: '😂 幽默搞笑型',
+    emoji: '🃏',
+    desc: '永远能逗你笑，把生活变成喜剧的那种人',
+    age: (a) => a === '20s' ? '20–27岁' : '23–33岁',
+    personality: '幽默风趣、思维跳跃、乐观，但内心也很细腻',
+    appearance: '不一定最帅/最美，但笑起来特别好看，很有感染力',
+    lifestyle: '爱社交，朋友多，到哪都是气氛担当',
+    interests: '脱口秀、游戏、社交、创意内容',
+    love: '会用各种奇葩方式表达爱，吵架也能变成喜剧',
+    tip: '跟这个人在一起，你的笑纹会多出好多条 😄'
+  },
+  {
+    id: 'artistic',
+    label: '🎨 艺术创意型',
+    emoji: '🌈',
+    desc: '有才华、有灵气，给你带来不一样世界观的那种人',
+    age: (a) => a === '20s' ? '20–28岁' : '22–32岁',
+    personality: '创意十足、感性、想象力丰富，有时活在自己世界里',
+    appearance: '有独特的穿衣风格，整体有种艺术气息',
+    lifestyle: '生活不规律但充满创意，家里可能有一整面书墙或画架',
+    interests: '绘画、音乐、电影、设计、写作',
+    love: '会给你写诗、画你、用独特的方式记录你们的故事',
+    tip: '和这个人在一起，你的审美会直线提升 🖼️'
+  },
+  {
+    id: 'independent',
+    label: '💪 独立自强型',
+    emoji: '⚡',
+    desc: '有自己的事业与生活，爱你但不依附你',
+    age: (a) => a === '20s' ? '22–30岁' : '26–36岁',
+    personality: '独立自主、边界清晰、自我价值感强，同时懂得尊重',
+    appearance: '干净利落，有自信，气场比较强',
+    lifestyle: '有固定的自我成长计划，也有充分的个人空间',
+    interests: '读书、健身、学习、职业发展',
+    love: '两个独立的人相爱，是选择而非依赖，更加珍贵',
+    tip: '这段关系会让你们彼此成为更好的人 💎'
+  },
+  {
+    id: 'steady',
+    label: '⚓ 稳重踏实型',
+    emoji: '🏔️',
+    desc: '靠谱、可信赖，是你一生最坚实的依靠',
+    age: (a) => a === '20s' ? '23–30岁' : a === 'late20s' ? '26–34岁' : '28–40岁',
+    personality: '沉稳可靠、情绪稳定、责任感强，说到做到',
+    appearance: '端正大气，看起来就很可靠',
+    lifestyle: '规律稳定，有长远规划，生活井井有条',
+    interests: '理财、运动、家庭、职业发展',
+    love: '不花哨但真实，会默默为你安排好一切',
+    tip: '在风雨中，这个人永远是你的港湾 ⚓'
+  },
+  {
+    id: 'playful',
+    label: '🎮 活力玩伴型',
+    emoji: '🎯',
+    desc: '跟你有共同爱好，像朋友又像恋人的那种关系',
+    age: (a) => a === 'teen' ? '17–23岁' : a === '20s' ? '20–27岁' : '22–30岁',
+    personality: '活泼、充满活力、好奇心强，永远不会无聊',
+    appearance: '青春感十足，精力充沛，笑起来很灿烂',
+    lifestyle: '喜欢尝试新事物，游戏、运动、活动都不缺席',
+    interests: '游戏、运动、音乐节、剧本杀、桌游',
+    love: '爱情建立在友情上，一起玩一起闹，也能一起成长',
+    tip: '你们是最佳队友，也是最好的恋人 🎮💕'
+  }
+];
+
+// 随机名字库
+const maleNames   = ['子轩','浩然','宇泽','睿晨','明辉','思远','锦程','翌宸','嘉逸','云帆'];
+const femaleNames = ['晴儿','梦瑶','诗涵','雨桐','若溪','静宜','婉君','欣怡','芷萱','依依'];
+const neutralNames= ['小白','米粒','云朵','松果','星晴','橘子','阿喵','晨光','涟漪','小鹿'];
+
+function randomFrom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+// ══════════════════════════════
+//   Matching Algorithm
+// ══════════════════════════════
+function buildResult() {
+  // Score each result type
+  const scores = resultTypes.map(t => ({ id: t.id, score: 0 }));
+
+  const add = (id, pts) => { const s = scores.find(s => s.id === id); if (s) s.score += pts; };
+
+  // Personality signals
+  if (state.personalities.includes('outgoing'))    { add('sunny', 3); add('humorous', 2); add('playful', 2); }
+  if (state.personalities.includes('introverted')) { add('literary', 3); add('artistic', 2); add('independent', 1); }
+  if (state.personalities.includes('rational'))    { add('career', 3); add('steady', 3); add('independent', 2); }
+  if (state.personalities.includes('emotional'))   { add('artistic', 3); add('literary', 2); add('homey', 2); }
+  if (state.personalities.includes('adventurous')) { add('adventurous', 4); add('playful', 2); add('sunny', 1); }
+  if (state.personalities.includes('steady'))      { add('steady', 4); add('homey', 3); add('career', 1); }
+  if (state.personalities.includes('humorous'))    { add('humorous', 4); add('playful', 3); add('sunny', 2); }
+  if (state.personalities.includes('independent')) { add('independent', 4); add('career', 2); add('steady', 1); }
+  if (state.personalities.includes('caring'))      { add('homey', 4); add('sunny', 2); add('steady', 2); }
+  if (state.personalities.includes('creative'))    { add('artistic', 4); add('literary', 2); add('adventurous', 1); }
+
+  // Hobbies
+  if (state.hobbies.includes('reading'))  { add('literary', 2); add('independent', 1); }
+  if (state.hobbies.includes('gaming'))   { add('playful', 3); add('humorous', 1); }
+  if (state.hobbies.includes('fitness'))  { add('adventurous', 2); add('career', 1); add('sunny', 1); }
+  if (state.hobbies.includes('travel'))   { add('adventurous', 3); add('sunny', 1); }
+  if (state.hobbies.includes('cooking'))  { add('homey', 3); add('sunny', 1); }
+  if (state.hobbies.includes('music'))    { add('artistic', 2); add('literary', 1); }
+  if (state.hobbies.includes('art'))      { add('artistic', 3); add('literary', 1); }
+  if (state.hobbies.includes('film'))     { add('literary', 2); add('artistic', 1); }
+  if (state.hobbies.includes('tech'))     { add('career', 2); add('independent', 1); }
+  if (state.hobbies.includes('pet'))      { add('homey', 2); add('sunny', 1); }
+  if (state.hobbies.includes('outdoor'))  { add('adventurous', 3); add('playful', 1); }
+  if (state.hobbies.includes('shopping')) { add('sunny', 1); add('playful', 1); }
+
+  // Q1 – relationship pace
+  if (state.q1 === 'fast')   { add('sunny', 2); add('humorous', 1); add('playful', 1); }
+  if (state.q1 === 'slow')   { add('steady', 2); add('literary', 1); add('homey', 1); }
+  if (state.q1 === 'friend') { add('playful', 2); add('independent', 1); add('humorous', 1); }
+
+  // Q2 – future
+  if (state.q2 === 'stability') { add('steady', 3); add('homey', 2); }
+  if (state.q2 === 'career')    { add('career', 3); add('independent', 2); }
+  if (state.q2 === 'freedom')   { add('adventurous', 3); add('artistic', 1); }
+  if (state.q2 === 'balance')   { add('sunny', 2); add('career', 1); add('steady', 1); }
+
+  // Q3 – give or receive
+  if (state.q3 === 'give')    { add('homey', 2); add('sunny', 1); }
+  if (state.q3 === 'receive') { add('career', 1); add('steady', 2); }
+  if (state.q3 === 'equal')   { add('independent', 3); add('literary', 1); }
+
+  // Q4 – conflict
+  if (state.q4 === 'talk')  { add('career', 1); add('sunny', 1); add('independent', 1); }
+  if (state.q4 === 'calm')  { add('steady', 2); add('literary', 1); }
+  if (state.q4 === 'avoid') { add('homey', 1); add('artistic', 1); }
+
+  // Q5 – most important quality
+  if (state.q5 === 'loyal')     { add('steady', 3); add('homey', 2); }
+  if (state.q5 === 'funny')     { add('humorous', 4); add('playful', 2); }
+  if (state.q5 === 'smart')     { add('literary', 3); add('career', 2); add('independent', 1); }
+  if (state.q5 === 'warm')      { add('homey', 3); add('sunny', 2); }
+  if (state.q5 === 'ambitious') { add('career', 3); add('independent', 2); }
+
+  // Q6 – life together
+  if (state.q6 === 'cozy')     { add('homey', 3); add('steady', 2); }
+  if (state.q6 === 'exciting') { add('adventurous', 3); add('humorous', 1); }
+  if (state.q6 === 'space')    { add('independent', 3); add('literary', 1); }
+
+  // Sort & pick winner
+  scores.sort((a, b) => b.score - a.score);
+  const winner = resultTypes.find(t => t.id === scores[0].id);
+
+  // Random match score 85–99
+  const matchScore = 85 + Math.floor(Math.random() * 15);
+
+  // Random name based on target gender (opposite of user, roughly)
+  let namePool;
+  if (state.gender === 'male')   namePool = femaleNames;
+  else if (state.gender === 'female') namePool = maleNames;
+  else namePool = neutralNames;
+  const name = randomFrom(namePool);
+
+  const ageStr = typeof winner.age === 'function' ? winner.age(state.age) : winner.age;
+
+  // Render
+  document.getElementById('result-card').innerHTML = `
+    <div class="avatar-circle">${winner.emoji}</div>
+    <div class="result-name">${name}</div>
+    <div class="match-score">${matchScore}%</div>
+    <div class="match-label">✨ 与你的契合度</div>
+    <div class="type-badge">${winner.label}</div>
+    <p style="color:#880e4f;font-size:0.9rem;margin-bottom:18px;">${winner.desc}</p>
+    <div class="detail-grid">
+      <div class="detail-row">
+        <span class="detail-icon">🎂</span>
+        <span class="detail-key">年龄</span>
+        <span class="detail-val">${ageStr}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-icon">🌟</span>
+        <span class="detail-key">性格</span>
+        <span class="detail-val">${winner.personality}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-icon">🪞</span>
+        <span class="detail-key">外貌</span>
+        <span class="detail-val">${winner.appearance}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-icon">☀️</span>
+        <span class="detail-key">生活</span>
+        <span class="detail-val">${winner.lifestyle}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-icon">🎯</span>
+        <span class="detail-key">爱好</span>
+        <span class="detail-val">${winner.interests}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-icon">💑</span>
+        <span class="detail-key">恋爱观</span>
+        <span class="detail-val">${winner.love}</span>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('result-tip').innerHTML = `💬 ${winner.tip}`;
+}
+
+// ══════════════════════════════
+//   Restart
+// ══════════════════════════════
+function restart() {
+  // Reset state
+  Object.assign(state, {
+    gender: null, age: null, personalities: [], hobbies: [],
+    q1: null, q2: null, q3: null, q4: null, q5: null, q6: null
+  });
+  // Reset UI
+  document.querySelectorAll('.radio-btn, .chip').forEach(el => el.classList.remove('selected'));
+  switchStep('step1');
+}
+</script>
+</body>
+</html>
